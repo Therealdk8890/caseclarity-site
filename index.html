@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CaseClarity - Private Legal Drafting On Your Mac</title>
+  <meta name="description" content="CaseClarity helps self-represented litigants organize evidence, score draft readiness, track deadlines, and export legal documents locally on Mac.">
+  <link rel="canonical" href="https://caseclarity.app/">
+  <meta name="apple-itunes-app" content="app-id=6757937480">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CaseClarity - Private Legal Drafting On Your Mac">
+  <meta property="og:description" content="Organize evidence, score draft readiness, track deadlines, and export legal documents locally on Mac.">
+  <meta property="og:url" content="https://caseclarity.app/">
+  <meta property="og:image" content="https://caseclarity.app/assets/01-document-studio.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CaseClarity",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "macOS",
+    "description": "Private legal drafting workspace for organizing evidence, checking draft readiness, tracking deadlines, and exporting legal documents locally on Mac.",
+    "downloadUrl": "https://apps.apple.com/app/id6757937480",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "One free case with optional subscription upgrades."
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --ink: #10201d;
+      --muted: #5d6966;
+      --line: #d7dfdc;
+      --paper: #fbfcfb;
+      --panel: #ffffff;
+      --green: #146b57;
+      --blue: #185fa5;
+      --amber: #8d681d;
+      --shadow: 0 18px 50px rgba(16, 32, 29, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px clamp(20px, 5vw, 72px);
+      background: rgba(251, 252, 251, 0.86);
+      border-bottom: 1px solid rgba(215, 223, 220, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-cta,
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-weight: 750;
+      box-shadow: 0 8px 24px rgba(20, 107, 87, 0.24);
+    }
+
+    .hero {
+      min-height: 86vh;
+      display: grid;
+      align-items: center;
+      padding: 106px clamp(20px, 5vw, 72px) 64px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(251, 252, 251, 0.98) 0%, rgba(251, 252, 251, 0.92) 42%, rgba(251, 252, 251, 0.22) 74%, rgba(251, 252, 251, 0.04) 100%),
+        url("assets/01-document-studio.png") right center / min(74vw, 1260px) auto no-repeat,
+        var(--paper);
+    }
+
+    .hero-content {
+      width: min(620px, 100%);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 610px;
+      font-size: clamp(48px, 7vw, 86px);
+      line-height: 0.98;
+      font-weight: 860;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 22px 0 0;
+      max-width: 550px;
+      font-size: clamp(17px, 1.7vw, 22px);
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      font-weight: 750;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .proof-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .proof-row span {
+      padding: 8px 10px;
+      border: 1px solid rgba(215, 223, 220, 0.95);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    section {
+      padding: 74px clamp(20px, 5vw, 72px);
+    }
+
+    .section-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .section-header p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .workflow-grid,
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(16, 32, 29, 0.05);
+    }
+
+    .panel h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.2;
+    }
+
+    .panel p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .showcase {
+      background: white;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .showcase-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.25fr;
+      gap: clamp(24px, 5vw, 58px);
+      align-items: center;
+    }
+
+    .screenshot-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .screenshot-stack img {
+      display: block;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: white;
+    }
+
+    .case-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .case-tile {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      min-height: 124px;
+    }
+
+    .case-tile strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .case-tile span {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .trust {
+      background: #eef6f3;
+    }
+
+    .trust-list {
+      display: grid;
+      gap: 12px;
+      max-width: 760px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .trust-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .trust-item b {
+      color: var(--green);
+    }
+
+    .social-proof-note {
+      display: grid;
+      gap: 12px;
+      padding: 20px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(16, 32, 29, 0.05);
+    }
+
+    .social-proof-note strong {
+      font-size: 18px;
+    }
+
+    .social-proof-note p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .final-cta {
+      text-align: center;
+      background: var(--ink);
+      color: white;
+    }
+
+    .final-cta p {
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 620px;
+      margin: 14px auto 28px;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .final-cta .primary-button {
+      background: white;
+      color: var(--ink);
+      box-shadow: none;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      padding: 24px clamp(20px, 5vw, 72px);
+      color: var(--muted);
+      font-size: 13px;
+      background: white;
+      border-top: 1px solid var(--line);
+    }
+
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 104px;
+        background:
+          linear-gradient(180deg, rgba(251, 252, 251, 0.96) 0%, rgba(251, 252, 251, 0.9) 56%, rgba(251, 252, 251, 0.2) 100%),
+          url("assets/01-document-studio.png") center bottom / 920px auto no-repeat,
+          var(--paper);
+        padding-bottom: 340px;
+      }
+
+      .workflow-grid,
+      .showcase-layout,
+      .case-grid,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .case-tile {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand span {
+        font-size: 15px;
+      }
+
+      .hero {
+        padding-bottom: 250px;
+        background-size: 680px auto;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .primary-button,
+      .secondary-button {
+        width: 100%;
+      }
+
+      section {
+        padding-top: 56px;
+        padding-bottom: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="CaseClarity home">
+      <img src="../Resources/CaseClarityAppIcon-1024.png" alt="">
+      <span>CaseClarity</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#workflow">Workflow</a>
+      <a href="#case-types">Case types</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#proof">Proof</a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6757937480">Download</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="CaseClarity">
+      <div class="hero-content">
+        <h1>CaseClarity</h1>
+        <p>Build legal drafts from your own evidence, see what is missing before export, and keep sensitive case files local on your Mac.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="https://apps.apple.com/app/id6757937480">Download for macOS</a>
+          <a class="secondary-button" href="#workflow">See the workflow</a>
+        </div>
+        <div class="proof-row" aria-label="Product highlights">
+          <span>One free case</span>
+          <span>Evidence confidence scoring</span>
+          <span>No CaseClarity cloud upload</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2>From case folder to filing-ready draft.</h2>
+          <p>CaseClarity is built around the moment that matters: knowing whether the facts, evidence, deadlines, and export checks are strong enough to move forward.</p>
+        </div>
+        <div class="workflow-grid">
+          <article class="panel">
+            <h3>Import the record</h3>
+            <p>Add PDFs, emails, images, and notes to a case-scoped evidence vault. Scanned files that need OCR review are called out before drafting.</p>
+          </article>
+          <article class="panel">
+            <h3>Score the draft</h3>
+            <p>Document intelligence checks missing fields, unsupported claims, signature blocks, service proof, and section coverage against the active evidence.</p>
+          </article>
+          <article class="panel">
+            <h3>Export when ready</h3>
+            <p>Build a draft, preview the filing packet, push deadlines to Calendar, and upgrade only when export or additional matters make sense.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" aria-label="CaseClarity product screenshots">
+      <div class="section-inner showcase-layout">
+        <div class="section-header">
+          <h2>The privacy-first angle is the product.</h2>
+          <p>Legal documents are sensitive. CaseClarity keeps normal drafting workflows local, separates evidence by case folder, and avoids third-party analytics inside the app.</p>
+        </div>
+        <div class="screenshot-stack">
+          <img src="assets/02-evidence-vault.png" alt="CaseClarity Evidence Vault showing organized case records">
+          <img src="assets/03-guided-roadmap.png" alt="CaseClarity guided roadmap and workflow readiness screen">
+        </div>
+      </div>
+    </section>
+
+    <section id="case-types">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2>Focused playbooks for common civil matters.</h2>
+          <p>The launch workflow targets five high-need categories with tailored evidence gaps, required steps, deadline references, and recommended document sequences.</p>
+        </div>
+        <div class="case-grid">
+          <div class="case-tile"><strong>Landlord-tenant</strong><span>Notice, repairs, rent, possession, and housing-court preparation.</span></div>
+          <div class="case-tile"><strong>Small claims</strong><span>Demand packet, damages support, service, and hearing evidence.</span></div>
+          <div class="case-tile"><strong>Custody</strong><span>Parenting schedule, child-focused facts, and family-court readiness.</span></div>
+          <div class="case-tile"><strong>Debt defense</strong><span>Validation, account records, answer deadlines, and dispute tracking.</span></div>
+          <div class="case-tile"><strong>Employment</strong><span>Wages, termination, retaliation, documentation, and agency deadline prompts.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="trust">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2>Plain-English trust signals.</h2>
+          <p>CaseClarity is not a law firm and does not provide legal advice. It gives users a private workspace to organize, draft, and verify before they decide what to do next.</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-list">
+            <div class="trust-item"><b>Local-first:</b><span>case files, extracted text, drafts, and workflow notes stay on the user's Mac during normal drafting.</span></div>
+            <div class="trust-item"><b>Transparent:</b><span>privacy policy, terms, support, and subscription management are linked from Settings and the App Store page.</span></div>
+            <div class="trust-item"><b>User-controlled:</b><span>exports, Calendar deadlines, and feedback happen only when the user takes action.</span></div>
+            <div class="trust-item"><b>Restrained:</b><span>draft checks flag missing facts and unsupported claims instead of presenting AI output as legal certainty.</span></div>
+          </div>
+          <aside id="proof" class="social-proof-note" aria-label="Social proof policy">
+            <strong>Real social proof only.</strong>
+            <p>CaseClarity routes users to App Store reviews and support after meaningful app actions. The product page does not use fabricated testimonials, fake usage counts, or unverifiable claims.</p>
+            <a class="secondary-button" href="https://apps.apple.com/app/id6757937480?action=write-review">Review on the App Store</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="section-inner">
+        <h2>Start with one free case.</h2>
+        <p>Use the full confidence workflow before paying. Upgrade when you need export, more drafts, or advanced case preparation.</p>
+        <a class="primary-button" href="https://apps.apple.com/app/id6757937480">Download CaseClarity</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 CaseClarity. Informational drafting support only.</span>
+    <nav aria-label="Footer">
+      <a href="https://caseclarity.app/privacy">Privacy</a>
+      <a href="https://caseclarity.app/terms">Terms</a>
+      <a href="mailto:support@caseclarity.app">Support</a>
+    </nav>
+  </footer>
+</body>
+</html>
